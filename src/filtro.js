@@ -1,0 +1,3 @@
+export const limpa = (t) => String(t ?? '').replace(/[^\p{L}\p{N} .'-]/gu, '').replace(/(\d[\s.-]*){5,}/g, '').replace(FEIO, '').replace(/\s+/g, ' ').trim().slice(0, 18);
+const FEIO = /\b(porra|caralh\w*|merd\w*|bucet\w*|put[ao]s?|foda\w*|fode\w*|fuder|viad\w*|arrombad\w*|cuz[aã]o|cu|pic[ao]|pau no cu|desgra[cç]\w*|vagabund\w*|piranha|corn[oa]|ot[aá]ri[oa]|macac[oa]|nazis\w*|estupr\w*|sexo|nudes?|pelad[oa])\b/giu;
+export const filtra = t=>String(t??'').replace(/[\p{C}<>]/gu,'').replace(/\s+/g,' ').replace(/(https?:\/\/|www\.)\S+|\S+\.(com|net|br|me|app|link)\b\S*/gi,'•••').replace(/@\S+/g,'•••').replace(/(\d[\s().-]*){7,}/g,'•••').replace(FEIO,m=>'•'.repeat(m.length)).trim().slice(0,90);
